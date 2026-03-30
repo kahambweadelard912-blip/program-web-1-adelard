@@ -1,0 +1,59 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+  font-family: sans-serif;
+}
+
+/* La scène donne la perspective 3D */
+.scene {
+  width: 400px;
+  height: 500px;
+  perspective: 1000px; 
+}
+
+/* Le conteneur qui va tourner */
+.page-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 1s; /* Durée de l'animation de basculement */
+  transform-style: preserve-3d;
+}
+
+/* La classe ajoutée par JavaScript pour faire tourner la page */
+.page-container.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Style commun au recto et verso */
+.page-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* Cache le dos de la page quand elle est tournée */
+  background: white;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Le verso doit être retourné dès le départ pour être dans le bon sens une fois l'animation jouée */
+.page-back {
+  transform: rotateY(180deg);
+}
+
+.form-group {
+  margin-bottom: 15px;
+  width: 100%;
+}
+input {
+  width: 100%;
+  padding: 8px;
+}
